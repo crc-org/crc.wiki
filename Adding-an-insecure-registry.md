@@ -1,8 +1,8 @@
-As of now CRC doesn't have a config option to provide an insecure registry like we use to have in the minishift side. We are going to work on that side but meanwhile with little manual effort you can set the insecure registry for the CRC also.
+CodeReady Containers does not have a configuration option to provide an insecure registry. An insecure registry can be set manually.
 
-`my.insecure.registry.com:8888` is the insecure registry which I want to set to my CRC cluster.
+To provide the insecure registry `my.insecure.registry.com:8888`:
 
-Step-1 Start the cluster as usual way.
+1. Start the cluster and log in to it as `kubeadmin` via `oc`:
 ```
 $ crc start
 [...]
@@ -19,7 +19,7 @@ You have access to 51 projects, the list has been suppressed. You can list all p
 Using project "default".
 ```
 
-Step-2 Patch the `image.config.openshift.io` resource and add your insecure registry details.
+2. Patch the `image.config.openshift.io` resource and add your insecure registry details:
 ```
 $ oc patch --type=merge --patch='{
   "spec": {
@@ -33,7 +33,7 @@ $ oc patch --type=merge --patch='{
 image.config.openshift.io/cluster patched
 ```
 
-Step-3 SSH to the VM and update the `/etc/containers/registries.conf` file to add detail about insecure registry.
+3. SSH to the VM and update the `/etc/containers/registries.conf` file to add details about the insecure registry:
 ```
 $ crc ip
 192.168.64.92
@@ -55,7 +55,7 @@ unqualified-search-registries = ['registry.access.redhat.com', 'docker.io']
 <CRC-VM> $ exit
 ```
 
-Step-4 Try to deploy your workload using that insecure registry, I am using a pod spec for it.
+4. Deploy your workload using the insecure registry:
 ```
 $ cat test.yaml 
 apiVersion: v1
