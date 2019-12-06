@@ -15,7 +15,7 @@ Step-1 Configure `proxy` on the host terminal.
 ```
 $ export http_proxy=<my_proxy>
 $ export https_proxy=<my_proxy>
-$ export no_proxy=localhost,127.0.0.1,<VM_IP_Range> (For linux it would be 192.168.130.0/24, For Mac 192.168.64.0/24)
+$ export no_proxy=localhost,127.0.0.1,.testing,<VM_IP_Range> (For linux it would be 192.168.130.0/24, For Mac 192.168.64.0/24)
 
 $ crc start
 ```
