@@ -18,39 +18,10 @@ You have access to 51 projects, the list has been suppressed. You can list all p
 
 Using project "default".
 ```
-Ref: https://docs.openshift.com/container-platform/4.3/openshift_images/image-configuration.html#images-configuration-file_image-configuration
 
-2. Create the configmap which have registry along with it's CA crt in base64 format.
-```
-$ cat myconfig.yaml 
-apiVersion: v1
-data:
-  my.self-signed.registry.com: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM2akNDQWRLZ0F3SUJBZ0lCQVRBTkJna3Foa2lHOXcwQkFRc0ZBREFtTVNRd0lnWURWUVFEREJ0dmNHVnUKYzJocFpuUXRjMmxuYm1WeVFERTFPREV5T1RBNE1UVXdIaGNOTWpBd01qQTVNak15TmpVMFdoY05NalV3TWpBMwpNak15TmpVMVdqQW1NU1F3SWdZRFZRUUREQnR2Y0dWdWMyaHBablF0YzJsbmJtVnlRREUxT0RFeU9UQTRNVFV3CmdnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUM5R1lUU2VLSmlzaWFVUFZWOGpscm0KQnR4N2NBNnNGbFB3akpCMDhHN2VWZGxCempVd0RaNTlrVE5sSmJ3ekpYRGN2SWZZRmFiVHQwRzY5ZGlYT2ZteQpmUVp2bTVvZFZMQVJTVm5EcUJmM3FJeW1pTU1SOGlXcXhod1lrYkIrWjVEazhoMm1pUjlGeHlXZy9xL3BEdzBHCnl1cnR1T2VyTWdaMFQ1STBEU1BudmExUFh3SkJWNWx5Ui82NWdDNjJGOEgwSy9NT0luT2ZqZE1pZk1vS2RwQmoKM28rdEYxaXY5MW1RenRZQzR5MEc3WTNwcTc1YmZKYjFYUXcwYnFkWWU0VUx4RGFabkFXN2pScnZkaVNTV2JTZApHMUxsbTFFUjNHanc1eHVOaDdKdzl0YmczRTViUkVNTlI4RFhMQ3hDNDVRYkM4OWxzVFpnSnB6YktLV1VoOUhCCkFnTUJBQUdqSXpBaE1BNEdBMVVkRHdFQi93UUVBd0lDcERBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUEwR0NTcUcKU0liM0RRRUJDd1VBQTRJQkFRQWM4a0loSWdBREFzMTFZcmlZWDNSNnIvSEpHVjVyUmlacjJ2bEwwZjdVREl1dQpYVUE3elJoZ3g1YmVETTg1Sm03cnBWdStmM3cwS1ZUdHo2NkZVNlpSVXg0aWZwWG9GL1JGRnRwVThGcUpSYTBWCj=
-kind: ConfigMap
-metadata:
-  name: myconfigmap
-  namespace: openshift-config
-```
+1. Follow https://docs.openshift.com/container-platform/latest/openshift_images/image-configuration.html#images-configuration-file_image-configuration to make require changes in the cluster image resource.
 
-3. Patch the `image.config.openshift.io` resource and add your self-signed registry details:
-```
-$ oc patch --type=merge --patch='{
-  "spec": {
-    "additionalTrustedCA": {
-      "name": "myconfigmap"
-    },
-    "allowedRegistriesForImport": [
-      {
-        "domainName": "my.self-signed.registry.com",
-        "insecure": false
-      }
-    ]
-  }
-}' image.config.openshift.io/cluster
-image.config.openshift.io/cluster patched
-```
-
-4. SSH to the VM and update the registry cert file:
+2. SSH to the VM and update the registry cert file:
 
 Ref: https://github.com/containers/image/blob/master/docs/containers-certs.d.5.md
 
@@ -76,19 +47,10 @@ zbGoZ2yFNIu+WKvUu8BOnUwFFVqLb8BLXtKbRxuQ
 <CRC-VM> $ exit
 ```
 
-5. If the self signed registry require authentication then you need to follow this step.
+3. If the self signed registry require authentication then you need to follow https://docs.openshift.com/container-platform/latest/openshift_images/managing-images/using-image-pull-secrets.html#images-allow-pods-to-reference-images-from-secure-registries_using-image-pull-secrets
 
-Ref: https://docs.openshift.com/container-platform/4.2/openshift_images/managing-images/using-image-pull-secrets.html#images-allow-pods-to-reference-images-from-secure-registries_using-image-pull-secrets
-
+4. Deploy app using the self signed registry.
 ```
-$ oc create secret docker-registry mypull --docker-server=my.self-signed.registry.com --docker-username=<username> --docker-password=<password> --docker-email=unused
-secret/mypull created
-
-$ oc secrets link default mypull --for=pull
-
-
-$ oc secrets link builder mypull --for=pull,mount
-
 $ oc new-app --docker-image=my.self-signed.registry.com/test-project1/httpd-example:latest --allow-missing-images --name=world
 [...]
 
