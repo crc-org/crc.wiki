@@ -84,3 +84,30 @@ $ oc get pods
 NAME   READY   STATUS    RESTARTS   AGE
 test   1/1     Running   0          8m40s
 ```
+
+To perform each steps as bash script, you can try something following.
+```
+$ oc login -u kubeadmin -p $(crc console --credentials | awk -F "kubeadmin" '{print $2}' | cut -c 5- | rev | cut -c31- | rev) https://api.crc.testing:6443
+
+$ oc patch --type=merge --patch='{
+  "spec": {
+    "registrySources": {
+      "insecureRegistries": [
+      "YOUR_REGISTRY"
+      ]
+    }
+  }
+}' image.config.openshift.io/cluster
+
+$ ssh -i ~/.crc/machines/crc/id_rsa -o StrictHostKeyChecking=no core@$(crc ip) << EOF
+  sudo echo " " | sudo tee -a /etc/containers/registries.conf
+  sudo echo "[[registry]]" | sudo tee -a /etc/containers/registries.conf
+  sudo echo "  location = \"YOUR_REGISTRY\"" | sudo tee -a /etc/containers/registries.conf
+  sudo echo "  insecure = true" | sudo tee -a /etc/containers/registries.conf
+  sudo echo "  blocked = false" | sudo tee -a /etc/containers/registries.conf
+  sudo echo "  mirror-by-digest-only = false" | sudo tee -a /etc/containers/registries.conf
+  sudo echo "  prefix = \"\"" | sudo tee -a /etc/containers/registries.conf
+  sudo systemctl restart crio
+  sudo systemctl restart kubelet
+EOF
+```
