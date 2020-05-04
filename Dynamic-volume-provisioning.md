@@ -2,6 +2,8 @@ By default in crc we don't support dynamic volume provision because of the hostP
 
 - Start crc as usual way and wait till cluster is up.
 
+**using https://github.com/rancher/local-path-provisioner** - 
+
 ```
 $ oc login -u kubeadmin -p <passwd> https://api.crc.testing:6443
 $ oc new-project local-path-storage
@@ -115,4 +117,117 @@ deployment.apps/local-path-provisioner   1/1     1            1           15m
 
 NAME                                                DESIRED   CURRENT   READY   AGE
 replicaset.apps/local-path-provisioner-58b55cb6b6   1         1         1       15m
+```
+
+
+**using https://github.com/kubevirt/hostpath-provisioner/** - 
+
+```
+$ oc apply -f https://github.com/kubevirt/hostpath-provisioner/raw/master/deploy/kubevirt-hostpath-security-constraints.yaml
+$ cat <<EOF | oc apply -f -
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubevirt-hostpath-provisioner
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: kubevirt-hostpath-provisioner
+provisioner: kubevirt.io/hostpath-provisioner
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kubevirt-hostpath-provisioner
+subjects:
+- kind: ServiceAccount
+  name: kubevirt-hostpath-provisioner-admin
+  namespace: kubevirt-hostpath-provisioner
+roleRef:
+  kind: ClusterRole
+  name: kubevirt-hostpath-provisioner
+  apiGroup: rbac.authorization.k8s.io
+---
+kind: ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1beta1
+metadata:
+  name: kubevirt-hostpath-provisioner
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["persistentvolumes"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["get", "list", "watch", "update"]
+
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list", "watch"]
+
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["list", "watch", "create", "update", "patch"]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kubevirt-hostpath-provisioner-admin
+  namespace: kubevirt-hostpath-provisioner
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: kubevirt-hostpath-provisioner
+  labels:
+    k8s-app: kubevirt-hostpath-provisioner
+  namespace: kubevirt-hostpath-provisioner
+spec:
+  selector:
+    matchLabels:
+      k8s-app: kubevirt-hostpath-provisioner
+  template:
+    metadata:
+      labels:
+        k8s-app: kubevirt-hostpath-provisioner
+    spec:
+      serviceAccountName: kubevirt-hostpath-provisioner-admin
+      containers:
+        - name: kubevirt-hostpath-provisioner
+          image: quay.io/kubevirt/hostpath-provisioner
+          imagePullPolicy: Always
+          env:
+            - name: USE_NAMING_PREFIX
+              value: "false" # change to true, to have the name of the pvc be part of the directory
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: PV_DIR
+              value: /var/hpvolumes
+          volumeMounts:
+            - name: pv-volume # root dir where your bind mounts will be on the node
+              mountPath: /var/hpvolumes
+              #nodeSelector:
+              #- name: xxxxxx
+      volumes:
+        - name: pv-volume
+          hostPath:
+            path: /mnt/pv-data
+EOF
+```
+
+- Check the provisioner pod is running
+```
+$ oc get all -n kubevirt-hostpath-provisioner
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/kubevirt-hostpath-provisioner-xw777   1/1     Running   0          41m
+
+NAME                                           DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+daemonset.apps/kubevirt-hostpath-provisioner   1         1         1       1            1           <none>          41m
 ```
