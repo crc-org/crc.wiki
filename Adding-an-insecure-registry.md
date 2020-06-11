@@ -1,4 +1,6 @@
-CodeReady Containers does not have a configuration option to provide an insecure registry. An insecure registry can be set manually.
+CodeReady Containers does not have a configuration option to provide an insecure registry. An insecure registry is a registry without a valid TLS certificate, or one which only supports HTTP connections. For self-signed registries, see [this page](https://github.com/code-ready/crc/wiki/Adding-a-self-signed-certificate-registry).
+
+An insecure registry can be set manually.
 
 To provide the insecure registry `my.insecure.registry.com:8888`:
 
