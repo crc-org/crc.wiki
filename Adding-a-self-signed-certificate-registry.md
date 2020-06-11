@@ -1,4 +1,4 @@
-CodeReady Containers does not have any option to configure a self-signed registry. It can be done manually.
+CodeReady Containers does not have any option to configure a self-signed registry. It can be done manually. For insecure registries (no valid TLS certificates, or HTTP-only), see [this page](https://github.com/code-ready/crc/wiki/Adding-an-insecure-registry).
 
 To provide the self-signed registry `my.self-signed.registry.com`:
 
