@@ -1,3 +1,3 @@
 CodeReady Containers 1.3.0 and newer have proxy support. Documentation is underway at https://github.com/code-ready/crc/pull/892
 
-Be aware that as of now, the proxy setting is not propagated automatically to some operators (for example marketplace), which will cause network issues for these operators. See https://github.com/code-ready/crc/issues/898#issuecomment-566986432 for a way to workaround this issue.
+[One limitation](https://github.com/code-ready/crc/issues/1088) with crc proxy support is when a custom CA is needed for https proxies, for now this will need to be [configured manually](https://github.com/code-ready/crc/issues/1014#issuecomment-589622267).
