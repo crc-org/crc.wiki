@@ -1,1 +1,1 @@
-- [CodeReady Containers - Github](https://github.com/code-ready/crc)
+[CodeReady Containers - Github](https://github.com/code-ready/crc)
