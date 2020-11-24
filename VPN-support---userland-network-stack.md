@@ -1,0 +1,45 @@
+[CodeReady Containers v1.19.0](https://github.com/code-ready/crc/releases/tag/1.19.0) introduces a new network mode that allows users to work with a VPN turned on.  
+Instead of using a traditional NAT, it uses a userland network stack. The virtual machine is now seen by the host operating system as a normal application.
+
+**This feature is still in alpha.** 
+
+Let us know if it works better for you!
+
+## Instructions for Windows
+
+* Cleanup the previous installation of crc.  
+Run `crc delete`, `crc cleanup` and remove the folder `$HOME/.crc`
+* Remove eventual *.crc.testing records in your hosts file C:\windows\system32\drivers\etc\hosts.
+* Activate the vsock network mode.  
+ `crc config set network-mode vsock`
+* Prepare the host machine  
+ `crc setup`
+* Run the daemon in a separated terminal  
+ `crc daemon`
+* Start the virtual machine as usual  
+ `crc start`
+
+## Instructions for macOS / Linux
+
+* Cleanup the previous installation of crc.  
+  Run `crc delete`, `crc cleanup` and remove the folder `$HOME/.crc`
+* Remove eventual *.crc.testing records in your hosts file /etc/hosts.  
+* Activate the vsock network mode.  
+ `crc config set network-mode vsock`
+* Prepare the host machine  
+ `crc setup`
+* Run the daemon in a separated terminal  
+ `crc daemon`
+* Start the virtual machine as usual  
+ `crc start`
+
+## What to test
+
+* Please turn on your VPN software before and after starting CodeReady Containers. We would like to know if CodeReady Containers behave well and if you can login to the OpenShift console (use `crc console`).
+* Deploy a pod that connects to a resource on your VPN network. 
+
+## Limitations
+
+User-created routes are not reachable from the host. The DNS record is missing and is not inserted yet automatically in the hosts file.   
+Applications deployed on non-https ports are not reachable from the host. Only the port 443 and 6443 are opened and can be used. 
+
