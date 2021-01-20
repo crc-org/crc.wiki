@@ -40,6 +40,6 @@ Run `crc delete`, `crc cleanup` and remove the folder `$HOME/.crc`
 
 ## Limitations
 
-User-created routes are not reachable from the host. The DNS record is missing and is not inserted yet automatically in the hosts file.   
-Applications deployed on non-https ports are not reachable from the host. Only the port 443 and 6443 are opened and can be used. 
-
+* User-created routes are not reachable from the host. The DNS record is missing and is not inserted yet automatically in the hosts file.   
+* Applications deployed on non-https ports are not reachable from the host. Only the port 443 and 6443 are opened and can be used. 
+* Don't run Docker Desktop with Kubernetes activated and CodeReady Containers side-by-side. There is a port overlap. 
