@@ -19,6 +19,12 @@ Host crc
 
 If you use vsock network mode, the IP is 127.0.0.1 and the port is 2222. 
 
+You can also run directly this command:
+
+```
+ssh -i ~/.crc/machines/crc/id_ecdsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null  core@192.168.130.11
+```
+
 ## Checking the status of the VM
 
 First, you can check you have internet connectivity with `curl https://quay.io`. 
