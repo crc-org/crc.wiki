@@ -1,4 +1,4 @@
-For CRC we use htpasswd method to manage the users in the openshift cluster https://docs.openshift.com/container-platform/4.2/authentication/identity_providers/configuring-htpasswd-identity-provider.html#add-identity-provider_configuring-htpasswd-identity-provider, by default we have `developer` user which is created at disk creation time. 
+For CRC we use htpasswd method to manage the users in the openshift cluster https://docs.openshift.com/container-platform/4.2/authentication/identity_providers/configuring-htpasswd-identity-provider.html#add-identity-provider_configuring-htpasswd-identity-provider, by default we have `developer` and `kubeadmin` user which is created at disk creation time and `kubeadmin` user is having cluster-admin role.
 
 If you want to add a new user to cluster following steps should work.
 
@@ -6,12 +6,17 @@ If you want to add a new user to cluster following steps should work.
 
 ```bash
 $ export HTPASSWD_FILE=/tmp/htpasswd
+
 $ htpasswd -c -B -b $HTPASSWD_FILE user1 password1
 $ htpasswd -b $HTPASSWD_FILE user2 password2
+
 $ cat $HTPASSWD_FILE
 user1:$2y$05$4QxnejXAJ2nmnVFXlNXn/ega9BUrKbaGLpOtdS2LJXmbOECXWSVDa
 user2:$apr1$O9jL/dfz$qXs216/W8Waw2.p7rvhJR.
-user3:$apr1$2t.XwQ9Y$1J2W.5VRltZg7AkoGjB3l
+
+// Make sure existing developer and kubeadmin user part of `htpasswd` file because kubeadmin is having cluster admin role.
+$ oc get secrets htpass-secret -n openshift-config -ojsonpath='{.data.htpasswd}' | base64 -d >> htpasswd 
+
 $ oc create secret generic htpass-secret --from-file=$HTPASSWD_FILE -n openshift-config --dry-run -o yaml > /tmp/htpass-secret.yaml
 $ oc replace -f /tmp/htpass-secret.yaml
 ```
