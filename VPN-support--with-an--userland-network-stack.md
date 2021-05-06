@@ -38,6 +38,17 @@ Since 1.26.0, the default network mode is now vsock.
 * Start the virtual machine as usual  
  `crc start`
 
+## Reaching the host from the VM
+
+You can enable this feature with the config property `host-network-access`.
+
+* Close the application (or the daemon) and the VM.
+* crc config set host-network-access true
+* Start the application (or the daemon) and the VM.
+
+In your containers, you will be able to use `host.crc.testing` DNS name to reach the host.
+It is the equivalent of `host.docker.internal` in Docker Desktop.
+
 ## What to test
 
 * Please turn on your VPN software before and after starting CodeReady Containers. We would like to know if CodeReady Containers behave well and if you can login to the OpenShift console (use `crc console`).
