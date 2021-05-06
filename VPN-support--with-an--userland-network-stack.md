@@ -19,7 +19,14 @@ Run `crc delete`, `crc cleanup` and remove the folder `$HOME/.crc`
 * Start the virtual machine as usual  
  `crc start`
 
-## Instructions for macOS / Linux
+## Instructions for macOS
+
+Since 1.26.0, The default network mode is now vsock.
+
+* Run the tray application
+* Click start or run `crc start`
+
+## Instructions for Linux
 
 * Cleanup the previous installation of crc.  
   Run `crc delete`, `crc cleanup` and remove the folder `$HOME/.crc`
