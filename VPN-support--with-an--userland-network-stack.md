@@ -1,8 +1,6 @@
 [CodeReady Containers v1.19.0](https://github.com/code-ready/crc/releases) introduces a new network mode that allows users to work with a VPN turned on.  
 Instead of using a traditional NAT, it uses a userland network stack. The virtual machine is now seen by the host operating system as a normal application.
 
-**This feature is still in alpha.** 
-
 Let us know if it works better for you!
 
 ## Instructions for Windows
