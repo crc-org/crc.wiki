@@ -21,7 +21,7 @@ Run `crc delete`, `crc cleanup` and remove the folder `$HOME/.crc`
 
 ## Instructions for macOS
 
-Since 1.26.0, The default network mode is now vsock.
+Since 1.26.0, the default network mode is now vsock.
 
 * Run the tray application
 * Click start or run `crc start`
