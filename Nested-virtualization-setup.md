@@ -4,17 +4,17 @@ However, in some cases it works, and can be useful for example for testing crc o
 * Host setup:
 
 Ryzen 3600 with 32GiB RAM
-
+```
 vendor_id	: AuthenticAMD
 cpu family	: 23
 model		: 113
 model name	: AMD Ryzen 5 3600 6-Core Processor
 stepping	: 0
-
+```
 
 OS: RHEL8 (tested 8.3 and 8.4)
-libvirt-6.0.0-35.module+el8.4.0+10230+7a9b21e4.x86_64
-qemu-kvm-4.2.0-48.module+el8.4.0+10368+630e803b.x86_64 
+`libvirt-6.0.0-35.module+el8.4.0+10230+7a9b21e4.x86_64`
+`qemu-kvm-4.2.0-48.module+el8.4.0+10368+630e803b.x86_64`
 
 Most RHEL8 libvirt/qemu versions should work
 
