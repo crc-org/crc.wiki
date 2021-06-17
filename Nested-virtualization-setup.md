@@ -1,7 +1,7 @@
 Use nested virtualization with CodeReady Containers is not generally supported.
 However, in some cases it works, and can be useful for example for testing crc on Windows.
 
-Host setup:
+* Host setup:
 
 Ryzen 3600 with 32GiB RAM
 
