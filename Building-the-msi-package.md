@@ -21,3 +21,4 @@ Finally after the msi is built, we package the cab files and msi together in a z
 ### Resources
 - WixTool set official tutorial (https://www.firegiant.com/wix/tutorial)
 - Examples of wxs files on github
+- Wix Custom Action (Quitely execute) https://wixtoolset.org/documentation/manual/v3/customactions/qtexec.html
