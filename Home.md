@@ -1,5 +1,3 @@
 ### Welcome to CodeReady Containers wiki!
 
-#### Table Of Contents
-* auto-gen TOC:
-{:toc}
+Please navigate using the 'Pages' on the right-hand side.
