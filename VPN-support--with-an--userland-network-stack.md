@@ -5,17 +5,7 @@ Let us know if it works better for you!
 
 ## Instructions for Windows
 
-* Cleanup the previous installation of crc.  
-Run `crc delete`, `crc cleanup` and remove the folder `$HOME/.crc`
-* Remove eventual *.crc.testing records in your hosts file C:\windows\system32\drivers\etc\hosts.
-* Activate the user network mode.  
- `crc config set network-mode user`
-* Prepare the host machine  
- `crc setup`
-* Run the daemon in a separated terminal  
- `crc daemon`
-* Start the virtual machine as usual  
- `crc start`
+Since 1.32.1, the default network mode is now vsock.
 
 ## Instructions for macOS
 
@@ -33,8 +23,6 @@ Since 1.26.0, the default network mode is now vsock.
  `crc config set network-mode user`
 * Prepare the host machine  
  `crc setup`
-* Run the daemon in a separated terminal  
- `crc daemon`
 * Start the virtual machine as usual  
  `crc start`
 
