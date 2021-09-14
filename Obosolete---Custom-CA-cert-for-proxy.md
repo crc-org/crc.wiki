@@ -1,6 +1,10 @@
 These steps are no longer needed, this is automated in newer CRC releases. This page is only useful for historical documentation :)
 
 
+
+***
+
+
 - Start the CRC with proxy setting as mentioned [here](https://code-ready.github.io/crc/#starting-codeready-containers-behind-proxy_gsg).
 - Create a user-ca-bundle.yaml resource as instructed by [openshift docs](https://docs.openshift.com/container-platform/latest/networking/enable-cluster-wide-proxy.html#nw-proxy-configure-object_config-cluster-wide-proxy):
 
