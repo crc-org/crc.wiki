@@ -3,7 +3,7 @@ https://github.com/code-ready/crc/issues/1242#issuecomment-629698002
 > - blocked UDP port 123 out of my local gateway
 
 Turns out this can be done directly for the crc VM with libvirt on linux
-```
+```bash
 $ cat drop-ntp.xml
 <filter name='drop-ntp' chain='ipv4'>
   <rule action='drop' direction='out' >
@@ -18,7 +18,7 @@ $ virsh -c qemu:///system net nwfilter-define drop-ntp.xml
 $ virsh -c qemu:///system edit crc
 ```
 Then, in crc XML definitions, a `<filterref>` element needs to be added:
-```
+```xml
 <domain>
   ...
   <devices>
