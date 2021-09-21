@@ -16,7 +16,7 @@ $ cat drop-ntp.xml
   </rule>
 </filter>
 
-$ virsh -c qemu:///system net nwfilter-define drop-ntp.xml
+$ virsh -c qemu:///system nwfilter-define drop-ntp.xml
 $ virsh -c qemu:///system edit crc
 ```
 
