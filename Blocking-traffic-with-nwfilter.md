@@ -1,5 +1,7 @@
 https://github.com/code-ready/crc/issues/1242#issuecomment-629698002
 
+Ref: https://libvirt.org/formatnwfilter.html
+
 > - blocked UDP port 123 out of my local gateway
 
 Turns out this can be done directly for the crc VM with libvirt on linux
