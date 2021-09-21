@@ -17,6 +17,7 @@ $ cat drop-ntp.xml
 $ virsh -c qemu:///system net nwfilter-define drop-ntp.xml
 $ virsh -c qemu:///system edit crc
 ```
+
 Then, in crc XML definitions, a `<filterref>` element needs to be added:
 ```xml
 <domain>
@@ -29,14 +30,14 @@ Then, in crc XML definitions, a `<filterref>` element needs to be added:
     </interface>
 ```
 
-This can also be applied dynamically to a running VM using `virt-xml`:
+This filter can be applied dynamically to a running VM using `virt-xml`:
 
 ```bash
 $ virt-xml -c qemu:///system crc --edit --update --network filterref.filter='drop-ntp'
 ```
 
 With that in place, we can run the cluster "in the future" by changing this in the domain xml:
-```
+```xml
 <clock offset='variable' adjustment='30000' basis='utc'>
 ```
 'adjustment' being a value in seconds. I need to experiment a bit more with this, as to exercise the cert recovery code, we probably need to change the time on the host too, and with NTP blocked, the cluster will probably sync with the host time without needing any changes to that `<clock>` element.
