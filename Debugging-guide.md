@@ -18,6 +18,7 @@ Host crc
 ```
 
 If you use vsock network mode, the IP is 127.0.0.1 and the port is 2222. 
+On Windows, the relevant SSH keys is in `C:\Users\%USERNAME%\.crc\machines\crc\id_ecdsa`
 
 You can also run directly this command:
 
