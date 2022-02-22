@@ -12,7 +12,8 @@ make m1
 ```
 
 This will download the [`vfkit`](https://github.com/code-ready/vfkit) binary and an arm64 podman bundle.
-If you want to test the tray or the installer, you need to ask @praveenkumar to add explanations to this page.
+
+If you need to test the tray or the installer, you need to ask @praveenkumar to add explanations to this page.
 
 # Technical details
 
