@@ -1,6 +1,6 @@
 M1 support is [work in progress](https://github.com/code-ready/crc/issues/2480), and will be limited to podman bundles in the foreseeable future because of page size incompatibilities between the M1 virtualization hardware and RHEL kernel.
 
-* How to test
+# How to test
 
 To test M1 support, you need this branch https://github.com/cfergeau/crc/tree/macos-vf:
 ```
@@ -14,7 +14,7 @@ make m1
 This will download the [`vfkit`](https://github.com/code-ready/vfkit) binary and an arm64 podman bundle.
 If you want to test the tray or the installer, you need to ask @praveenkumar to add explanations to this page.
 
-* Technical details
+# Technical details
 
 The bundle was built on an arm64 linux machine with https://github.com/code-ready/snc/pull/503.
 It's missing a few steps. The linux kernel image ***must*** be uncompressed with `gunzip` or the VM will fail to start without reporting any errors or logs. This also requires the use a raw disk image rather than a qcow2 file which is not implemented yet in this PR.
