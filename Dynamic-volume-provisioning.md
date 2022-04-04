@@ -123,8 +123,9 @@ replicaset.apps/local-path-provisioner-58b55cb6b6   1         1         1       
 **using https://github.com/kubevirt/hostpath-provisioner/** - 
 
 ```
-$ oc apply -f https://github.com/kubevirt/hostpath-provisioner/raw/master/deploy/kubevirt-hostpath-security-constraints.yaml
-$ cat <<EOF | oc apply -f -
+oc apply -f 'https://raw.githubusercontent.com/kubevirt/hostpath-provisioner/main/deploy/kubevirt-hostpath-security-constraints.yaml'
+
+cat <<EOF | oc apply -f -
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -152,7 +153,7 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 ---
 kind: ClusterRole
-apiVersion: rbac.authorization.k8s.io/v1beta1
+apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: kubevirt-hostpath-provisioner
 rules:
