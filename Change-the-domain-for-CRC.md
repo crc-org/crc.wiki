@@ -12,11 +12,19 @@ In these steps we are using `<VM_IP>.nip.io` on Linux box where `ip` is set to `
 
 Note: whatever domain you want to use make sure it is resolvable inside cluster.
 
+1. Create a custom cert/key pair for the domain, if you already have then no need this step.
 ```bash
-openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout nip.key -out nip.crt -subj "/CN=192.168.130.11.nip.io" -addext "subjectAltName=DNS:apps.192.168.130.11.nip.io,DNS:*.apps.192.168.130.11.nip.io,DNS:api.192.168.130.11.nip.io"
-oc create secret tls nip-secret --cert=nip.crt --key=nip.key -n openshift-config
+$ openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout nip.key -out nip.crt -subj "/CN=192.168.130.11.nip.io" -addext "subjectAltName=DNS:apps.192.168.130.11.nip.io,DNS:*.apps.192.168.130.11.nip.io,DNS:api.192.168.130.11.nip.io"
+```
 
-cat <<EOF > ingress-patch.yaml
+2. Create tls secret using those cert/key pair (here we named it `nip-secret`)
+```bash
+$ oc create secret tls nip-secret --cert=nip.crt --key=nip.key -n openshift-config
+```
+
+3. Create an ingress patch which have details about component routes and `appsDomain` and apply it.
+```bash
+$ cat <<EOF > ingress-patch.yaml
 spec:
   appsDomain: apps.192.168.130.11.nip.io
   componentRoutes:
@@ -32,13 +40,21 @@ spec:
       name: nip-secret
 EOF
 
-oc patch ingresses.config.openshift.io cluster --type=merge --patch-file=ingress-patch.yaml
+$ oc patch ingresses.config.openshift.io cluster --type=merge --patch-file=ingress-patch.yaml
+```
 
-oc patch apiserver cluster --type=merge -p '{"spec":{"servingCerts": {"namedCertificates":[{"names":["api.192.168.130.11.nip.io"],"servingCertificate": {"name": "nip-secret"}}]}}}'
+4. Create a patch request for apiserver to add our custom certificate as serving cert.
+```bash
+$ oc patch apiserver cluster --type=merge -p '{"spec":{"servingCerts": {"namedCertificates":[{"names":["api.192.168.130.11.nip.io"],"servingCertificate": {"name": "nip-secret"}}]}}}'
+```
 
-
+5. Update the old routes host to new one.
+```bash
 $ oc patch -p '{"spec": {"host": "default-route-openshift-image-registry.192.168.130.11.nip.io"}}' route default-route -n openshift-image-registry --type=merge
+```
 
+6. Keep looking at `oc get co` to make sure everything is available.
+```bash
 # Wait till all the operator reconcile and in Available state (no progressing or degraded state)
 $ oc get co
 NAME                                       VERSION   AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
