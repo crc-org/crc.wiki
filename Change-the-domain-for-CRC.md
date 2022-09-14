@@ -1,65 +1,70 @@
-# Note: This is an unsupported document, something we tried and it works. These steps are not part of OpenShift official documents.
+We have default route for apps is `apps-crc.testing` and for API server `api.crc.testing`, Some users want to use a different domain and as long as it resolve the Instance IP, a user should able to change the domain name.
 
-By default we have default route for apps is `apps-crc.testing` and for API server `api.crc.testing`, Some users want to use a different domain and as long as it resolve the Instance IP, a user should able to change the domain name.
+Direct change in the `ingress` domain is not permitted as day-2 operation https://access.redhat.com/solutions/4853401 
 
-In these steps we are using `<VM_IP>.nip.io` on Linux box where `ip` is set to `192.168.130.11`
+What we have to do is add component routes and `appDomain` to ingress resource to make our custom domain to work with cluster.
+- https://docs.openshift.com/container-platform/latest/rest_api/config_apis/ingress-config-openshift-io-v1.html#spec-componentroutes
+- https://docs.openshift.com/container-platform/latest/web_console/customizing-the-web-console.html#customizing-the-console-route_customizing-web-console
+- https://docs.openshift.com/container-platform/latest/authentication/configuring-internal-oauth.html#customizing-the-oauth-server-url_configuring-internal-oauth
+- https://docs.openshift.com/container-platform/latest/security/certificates/api-server.html#customize-certificates-api-add-named_api-server-certificates
+
+In these steps we are using `<VM_IP>.nip.io` on Linux box where `ip` is set to `192.168.130.11` in case of user mode networking, you can check it with `crc ip` command. 
+
+Note: whatever domain you want to use make sure it is resolvable inside cluster.
 
 ```bash
-$ oc patch -p '{"spec": {"domain": "192.168.130.11.nip.io"}}' ingresses.config.openshift.io cluster --type=merge
+openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout nip.key -out nip.crt -subj "/CN=192.168.130.11.nip.io" -addext "subjectAltName=DNS:apps.192.168.130.11.nip.io,DNS:*.apps.192.168.130.11.nip.io,DNS:api.192.168.130.11.nip.io"
+oc create secret tls nip-secret --cert=nip.crt --key=nip.key -n openshift-config
 
-$ oc delete --namespace=openshift-ingress-operator ingresscontroller/default
-
-# Wait for some time because auth operator reconcile and you might get `Unauthorized` issue.
-
-$ cat <<EOF | oc apply -n openshift-ingress-operator -f -
-apiVersion: operator.openshift.io/v1
-kind: IngressController
-metadata:
-  name: default
-  namespace: openshift-ingress-operator
+cat <<EOF > ingress-patch.yaml
 spec:
-  replicas: 1
-  domain: 192.168.130.11.nip.io
+  appsDomain: apps.192.168.130.11.nip.io
+  componentRoutes:
+  - hostname: console-openshift-console.apps.192.168.130.11.nip.io
+    name: console
+    namespace: openshift-console
+    servingCertKeyPairSecret:
+      name: nip-secret
+  - hostname: oauth-openshift.apps.192.168.130.11.nip.io
+    name: oauth-openshift
+    namespace: openshift-authentication
+    servingCertKeyPairSecret:
+      name: nip-secret
 EOF
 
-$ oc patch -p '{"spec": {"host": "console-openshift-console.192.168.130.11.nip.io"}}' route console -n openshift-console --type=merge
-$ oc patch -p '{"spec": {"host": "downloads-openshift-console.192.168.130.11.nip.io"}}' route downloads -n openshift-console --type=merge
+oc patch ingresses.config.openshift.io cluster --type=merge --patch-file=ingress-patch.yaml
+
+oc patch apiserver cluster --type=merge -p '{"spec":{"servingCerts": {"namedCertificates":[{"names":["api.192.168.130.11.nip.io"],"servingCertificate": {"name": "nip-secret"}}]}}}'
+
+
 $ oc patch -p '{"spec": {"host": "default-route-openshift-image-registry.192.168.130.11.nip.io"}}' route default-route -n openshift-image-registry --type=merge
-$ oc patch -p '{"status": {"apiServerURL": "https://api.192.168.130.11.nip.io:6443"}}' infrastructures.config.openshift.io cluster --type=merge
 
 # Wait till all the operator reconcile and in Available state (no progressing or degraded state)
 $ oc get co
-NAME                                       VERSION   AVAILABLE   PROGRESSING   DEGRADED   SINCE
-authentication                             4.5.9     True        False         False      3d
-cloud-credential                           4.5.9     True        False         False      3d1h
-cluster-autoscaler                         4.5.9     True        False         False      3d
-config-operator                            4.5.9     True        False         False      3d
-console                                    4.5.9     True        False         False      67m
-csi-snapshot-controller                    4.5.9     True        False         False      3d
-dns                                        4.5.9     True        False         False      81m
-etcd                                       4.5.9     True        False         False      3d1h
-image-registry                             4.5.9     True        False         False      3d
-ingress                                    4.5.9     True        False         False      75m
-insights                                   4.5.9     True        False         False      3d
-kube-apiserver                             4.5.9     True        False         False      3d1h
-kube-controller-manager                    4.5.9     True        False         False      3d1h
-kube-scheduler                             4.5.9     True        False         False      3d1h
-kube-storage-version-migrator              4.5.9     True        False         False      3d1h
-machine-api                                4.5.9     True        False         False      3d
-machine-approver                           4.5.9     True        False         False      3d1h
-machine-config                             4.5.9     True        False         False      3d1h
-marketplace                                4.5.9     True        False         False      81m
-monitoring                                 4.5.9     True        False         False      3d
-network                                    4.5.9     True        False         False      3d1h
-node-tuning                                4.5.9     True        False         False      3d1h
-openshift-apiserver                        4.5.9     True        False         False      69m
-openshift-controller-manager               4.5.9     True        False         False      3d
-openshift-samples                          4.5.9     True        False         False      3d
-operator-lifecycle-manager                 4.5.9     True        False         False      3d1h
-operator-lifecycle-manager-catalog         4.5.9     True        False         False      3d1h
-operator-lifecycle-manager-packageserver   4.5.9     True        False         False      68m
-service-ca                                 4.5.9     True        False         False      3d1h
-storage                                    4.5.9     True        False         False      3d
+NAME                                       VERSION   AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
+authentication                             4.11.3    True        False         False      73m     
+config-operator                            4.11.3    True        False         False      5d19h   
+console                                    4.11.3    True        False         False      73m     
+dns                                        4.11.3    True        False         False      92m     
+etcd                                       4.11.3    True        False         False      5d19h   
+image-registry                             4.11.3    True        False         False      87m     
+ingress                                    4.11.3    True        False         False      5d19h   
+kube-apiserver                             4.11.3    True        False         False      5d19h   
+kube-controller-manager                    4.11.3    True        False         False      5d19h   
+kube-scheduler                             4.11.3    True        False         False      5d19h   
+machine-api                                4.11.3    True        False         False      5d19h   
+machine-approver                           4.11.3    True        False         False      5d19h   
+machine-config                             4.11.3    True        False         False      5d19h   
+marketplace                                4.11.3    True        False         False      5d19h   
+network                                    4.11.3    True        False         False      5d19h   
+node-tuning                                4.11.3    True        False         False      5d19h   
+openshift-apiserver                        4.11.3    True        False         False      80m     
+openshift-controller-manager               4.11.3    True        False         False      87m     
+openshift-samples                          4.11.3    True        False         False      5d19h   
+operator-lifecycle-manager                 4.11.3    True        False         False      5d19h   
+operator-lifecycle-manager-catalog         4.11.3    True        False         False      5d19h   
+operator-lifecycle-manager-packageserver   4.11.3    True        False         False      92m     
+service-ca                                 4.11.3    True        False         False      5d19h   
 ```
 
 Try to login to cluster using the new api URI
