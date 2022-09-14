@@ -10,7 +10,10 @@ What we have to do is add component routes and `appDomain` to ingress resource t
 
 In these steps we are using `<VM_IP>.nip.io` on Linux box where `ip` is set to `192.168.130.11` in case of user mode networking, you can check it with `crc ip` command. 
 
-Note: whatever domain you want to use make sure it is resolvable inside cluster.
+Note: whatever domain you want to use make sure it is resolvable inside cluster. Otherwise after all those steps you will see following warning for oauth and console operator because `console-openshift-console.apps.192.168.130.11.nip.io` not able to resolved inside cluster.
+```
+RouteHealthAvailable: failed to GET route (https://console-openshift-console.apps.192.168.130.11.nip.io): Get "https://console-openshift-console.apps.192.168.130.11.nip.io": dial tcp: lookup console-openshift-console.apps.192.168.130.11.nip.io on 10.217.4.10:53: server misbehaving
+```
 
 1. Create a custom cert/key pair for the domain, if you already have then no need this step.
 ```bash
