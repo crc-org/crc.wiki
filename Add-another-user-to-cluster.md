@@ -1,4 +1,4 @@
-For CRC we use htpasswd method to manage the users in the openshift cluster https://docs.openshift.com/container-platform/4.2/authentication/identity_providers/configuring-htpasswd-identity-provider.html#add-identity-provider_configuring-htpasswd-identity-provider, by default we have `developer` and `kubeadmin` user which is created at disk creation time and `kubeadmin` user is having cluster-admin role.
+For CRC we use htpasswd method to manage the users in the openshift cluster https://docs.openshift.com/container-platform/latest/authentication/identity_providers/configuring-htpasswd-identity-provider.html#add-identity-provider_configuring-htpasswd-identity-provider, by default we have `developer` and `kubeadmin` user which is created at disk creation time and `kubeadmin` user is having cluster-admin role.
 
 If you want to add a new user to cluster following steps should work.
 
