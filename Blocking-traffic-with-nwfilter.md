@@ -45,7 +45,7 @@ With that in place, we can run the cluster "in the future" by changing this in t
 'adjustment' being a value in seconds. I need to experiment a bit more with this, as to exercise the cert recovery code, we probably need to change the time on the host too, and with NTP blocked, the cluster will probably sync with the host time without needing any changes to that `<clock>` element.
 
 
-A similar nwfilter rule could be used for http/https traffic:
+A similar nwfilter rule can be used for http/https traffic, this is useful for proxy testing. If the proxy is running on ports 3128/3129, this filter will block most http/https traffic which is not going through the proxy:
 ```xml
 <filter name='drop-http-https' chain='ipv4'>
   <rule action='drop' direction='out' >
