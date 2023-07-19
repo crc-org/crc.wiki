@@ -22,8 +22,15 @@ On Windows, the relevant SSH keys is in `C:\Users\%USERNAME%\.crc\machines\crc\i
 
 You can also run directly this command:
 
+On Linux
+
 ```
 ssh -i ~/.crc/machines/crc/id_ecdsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null  core@192.168.130.11
+```
+
+On Mac/Win
+```
+ssh -i ~/.crc/machines/crc/id_ecdsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 core@127.0.0.1
 ```
 
 ## Checking the status of the VM
