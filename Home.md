@@ -1,3 +1,3 @@
-### Welcome to CRC wiki!
+### Welcome to the CRC wiki!
 
-Please navigate using the 'Pages' on the right-hand side.
+Please navigate using the 'Pages' column on the right-hand side.
