@@ -1,5 +1,4 @@
-M1 support has been available since [CRC 2.4.1](https://github.com/code-ready/crc/releases/tag/v2.4.1). It is limited to podman bundles because of page size incompatibilities between the M1 virtualization hardware and RHEL kernel.
-
+Apple silicon support has been available since [CRC 2.4.1](https://github.com/code-ready/crc/releases/tag/v2.4.1).
 
 # Technical details
 
