@@ -1,4 +1,4 @@
-If you are trying to use crc in Fedora Sliverblue then you might get following error.
+If you are trying to use crc in Fedora Silverblue then you might get following error.
 
 ```
 crc setup fails to add the user to the libvirt group.
