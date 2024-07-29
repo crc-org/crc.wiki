@@ -10,9 +10,9 @@ As a result, the libvirt group does exist after libvirt is installed, but the us
 Users can manually work around this issue by copying the libvirt group info in /usr/lib/group to /etc/groups:
 
 ```
-grep -E '^libvirt:' /usr/lib/group >> /etc/group
+grep -E '^libvirt:' /usr/lib/group | sudo tee -a /etc/group
 ```
 
-- https://discussion.fedoraproject.org/t/how-can-i-add-myself-to-the-libvirt-group-in-fedora-silverblue/1412
+- https://docs.fedoraproject.org/en-US/fedora-silverblue/troubleshooting/#_unable_to_add_user_to_group
 
 Thanks [@adambkaplan](https://github.com/adambkaplan) for creating issue and providing the workaround [#2402](https://github.com/code-ready/crc/issues/2402)
