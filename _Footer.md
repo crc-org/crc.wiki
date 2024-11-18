@@ -1,1 +1,1 @@
-[crc-org - Github](https://github.com/crc-org/) / [crc - Github](https://github.com/crc-org/crc)
+GitHub [crc-org](https://github.com/crc-org/) / [crc](https://github.com/crc-org/crc)
