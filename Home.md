@@ -1,3 +1,7 @@
 ### Welcome to the CRC wiki!
 
-Please navigate using the 'Pages' column on the right-hand side.
+Currertly you will find the engineering documentation at a new location:
+
+   - [CRC Engineering Documentation](https://github.com/crc-org/engineering-docs/)
+
+It contains an overview on how to contribute, build, test and debug CRC, but also advanced usecases that do not really fit the Getting Started Guide and/or are of a more experimental nature.

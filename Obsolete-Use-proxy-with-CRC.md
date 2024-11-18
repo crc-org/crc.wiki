@@ -1,1 +1,0 @@
-CodeReady Containers 1.3.0 and newer have [proxy support](https://crc.dev/crc/#starting-codeready-containers-behind-proxy_gsg).
